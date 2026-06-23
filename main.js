@@ -61,4 +61,64 @@
       });
     });
   });
+
+  /* ---------- Hero "Instagram Stories" video player ---------- */
+  var stories = document.getElementById("stories");
+  if (stories) {
+    var vids = stories.querySelectorAll(".stories__video");
+    var bars = stories.querySelectorAll(".stories__bar i");
+    var chips = stories.querySelectorAll(".stories__chip");
+    var n = vids.length;
+    var idx = 0;
+
+    function play(v) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    function show(i) {
+      idx = (i + n) % n;
+      vids.forEach(function (v, k) {
+        var on = k === idx;
+        v.classList.toggle("is-active", on);
+        if (!on) { try { v.pause(); } catch (e) {} }
+      });
+      chips.forEach(function (c, k) { c.classList.toggle("is-active", k === idx); });
+      bars.forEach(function (b, k) {
+        b.style.transition = "none";
+        b.style.width = k < idx ? "100%" : "0%";
+      });
+      var v = vids[idx];
+      try { v.currentTime = 0; } catch (e) {}
+      play(v);
+    }
+
+    vids.forEach(function (v, k) {
+      v.addEventListener("timeupdate", function () {
+        if (k !== idx || !v.duration) return;
+        bars[k].style.transition = "width .12s linear";
+        bars[k].style.width = Math.min(100, (v.currentTime / v.duration) * 100) + "%";
+      });
+      v.addEventListener("ended", function () {
+        if (k === idx) show(idx + 1);
+      });
+    });
+
+    var prev = stories.querySelector(".stories__tap--prev");
+    var next = stories.querySelector(".stories__tap--next");
+    if (prev) prev.addEventListener("click", function () { show(idx - 1); });
+    if (next) next.addEventListener("click", function () { show(idx + 1); });
+
+    // Play only while in view; pause when scrolled away.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) play(vids[idx]);
+          else { try { vids[idx].pause(); } catch (err) {} }
+        });
+      }, { threshold: 0.25 }).observe(stories);
+    }
+
+    show(0);
+  }
 })();

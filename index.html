@@ -94,26 +94,29 @@
       </div>
 
       <div class="hero__visual" data-reveal data-reveal-delay="120">
-        <span class="reg-mark" aria-hidden="true"></span>
-        <div class="img-slot img-slot--hero" role="img" aria-label="Макро-фото: плёнка с принтом и готовый рулон DTF">
-          <span class="img-slot__cmyk-wash" aria-hidden="true"></span>
-          <span class="img-slot__halftone" aria-hidden="true"></span>
-          <span class="img-slot__ghost" aria-hidden="true">PG</span>
-          <span class="img-slot__caption">Макро-фото: плёнка с принтом / готовый рулон</span>
-        </div>
+        <div class="stories" id="stories" aria-label="PrintGo — печать вживую, видео процесса">
+          <div class="stories__bars" aria-hidden="true">
+            <span class="stories__bar"><i></i></span>
+            <span class="stories__bar"><i></i></span>
+          </div>
+          <div class="stories__top">
+            <span class="stories__ava" aria-hidden="true">PG</span>
+            <span class="stories__handle">printgo.kz</span>
+            <span class="stories__live">в цехе</span>
+          </div>
 
-        <div class="float-pill float-pill--tr">
-          <span class="float-pill__dot"></span>
-          <span class="float-pill__label">Точно в цвет</span>
-        </div>
+          <video class="stories__video is-active" data-story="0" autoplay muted playsinline preload="metadata"
+                 poster="assets/img/poster-dtf.jpg" src="assets/video/print-dtf.mp4"></video>
+          <video class="stories__video" data-story="1" muted playsinline preload="none"
+                 poster="assets/img/poster-uvdtf.jpg" src="assets/video/print-uvdtf.mp4"></video>
 
-        <div class="price-card float-card--bl">
-          <div class="price-card__kicker">DTF · текстиль</div>
-          <div class="price-card__value"><span>7 000 ₸</span><small>/ м</small></div>
-        </div>
+          <div class="stories__price">
+            <span class="stories__chip is-active" data-story="0">DTF · текстиль · <b>7 000 ₸</b><i>/м</i></span>
+            <span class="stories__chip" data-story="1">UV-DTF · твёрдые · <b>10 000 ₸</b><i>/м</i></span>
+          </div>
 
-        <div class="cmyk-chip" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
+          <button type="button" class="stories__tap stories__tap--prev" aria-label="Предыдущее видео"></button>
+          <button type="button" class="stories__tap stories__tap--next" aria-label="Следующее видео"></button>
         </div>
       </div>
     </div>
@@ -303,7 +306,7 @@
   <div class="cmyk-bar cmyk-bar--4" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="footer__inner">
     <div class="footer__brand">
-      <div class="footer__logo"><span>PrintGo</span><span class="brand__dot"></span></div>
+      <img class="footer__logoimg" src="assets/img/logo.png" alt="PrintGo" width="820" height="260" loading="lazy" decoding="async">
       <p class="footer__slogan">Точно в цвет.</p>
       <p class="footer__about">Печать DTF и UV-DTF, брендирование текстиля и сувенирки. Астана.</p>
     </div>
