@@ -204,23 +204,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .step__title{font-weight:600;font-size:17px;margin-top:14px}
 .step__sub{font-size:15.5px;color:rgba(20,20,20,.62);margin-top:6px}
 
-/* ---------- Equipment (light panel) ---------- */
-.park{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.park__inner{max-width:var(--maxw);margin:0 auto;padding:clamp(40px,5vw,76px) var(--pad)}
-.park__head{max-width:40em}
-.park__head .h2{margin-top:14px}
-.park__lead{font-size:16.5px;line-height:1.55;color:rgba(20,20,20,.65);margin-top:16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chip{font-size:14.5px;font-weight:500;border:1px solid var(--line);color:var(--ink);background:#fff;padding:9px 15px;border-radius:999px;
-  transition:background .2s ease,color .2s ease,border-color .2s ease}
-.chip:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.machines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
-.machine{margin:0}
-.machine figcaption{display:block;margin-top:12px}
-.machine__name{display:block;font-weight:600;font-size:16px}
-.machine__spec{display:block;font-size:14.5px;color:rgba(20,20,20,.55);margin-top:2px}
-.park__soon{font-size:13px;color:rgba(20,20,20,.45);margin-top:22px}
-
 /* ---------- FAQ ---------- */
 .faq__list{display:flex;flex-direction:column;gap:10px;max-width:820px}
 .faq.section{max-width:820px}
