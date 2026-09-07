@@ -267,6 +267,13 @@ ul,ol{margin:0;padding:0;list-style:none}
   -webkit-tap-highlight-color:transparent;outline-offset:-3px}
 .stories__tap--prev{left:0;width:38%}
 .stories__tap--next{right:0;width:62%}
+/* Play button — only when autoplay was refused (iOS Low Power Mode, in-app browsers) */
+.stories__play{display:none;position:absolute;inset:0;z-index:5;border:0;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.stories__play::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;
+  border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.stories__play svg{position:absolute;left:50%;top:50%;transform:translate(-42%,-50%);color:var(--navy)}
+.stories.is-blocked .stories__play{display:block}
 
 /* ---------- Mobile sticky bar ---------- */
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:95;gap:10px;padding:10px 14px;
