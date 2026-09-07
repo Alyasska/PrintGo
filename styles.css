@@ -97,9 +97,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .site-header.scrolled{box-shadow:0 6px 24px -16px rgba(20,20,20,.5);background:rgba(244,241,234,.94)}
 .header-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);height:var(--header-h);
   display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
-.brand__word{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
-.brand__dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(0,174,239,.22)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand__logo{display:block;height:30px;width:auto}
 .nav-desktop{display:flex;align-items:center;gap:30px}
 .nav-desktop a{position:relative;text-decoration:none;font-size:15.5px;font-weight:500;opacity:.78;transition:opacity .2s ease}
 .nav-desktop a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--accent);transition:right .25s var(--ease)}
